@@ -9,7 +9,7 @@ public class Conn {
     Conn(){
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            connection = DriverManager.getConnection("jdbc:mysql:///universitymanagementsystem","root","rashsql1706");
+            connection = DriverManager.getConnection("jdbc:mysql:///universitymanagementsystem","root",<password>);
             statement = connection.createStatement();
         }catch (Exception e){
             e.printStackTrace();
