@@ -1,7 +1,7 @@
-/* A.V Technical University — Client-side Persistent Store (localStorage) */
+/* JIS University — Client-side Persistent Store (localStorage) */
 (function () {
-  const DB_KEY = "av_ums_data_v1";
-  const SESSION_KEY = "av_ums_session_v1";
+  const DB_KEY = "jis_ums_data_v1";
+  const SESSION_KEY = "jis_ums_session_v1";
 
   const SEMESTERS = [
     "1st Semester", "2nd Semester", "3rd Semester", "4th Semester",
@@ -62,17 +62,17 @@
         { course: "BA", semester1: "15000", semester2: "14000", semester3: "14000", semester4: "14000", semester5: "15000", semester6: "15000", semester7: "0", semester8: "0" }
       ],
       students: [
-        { name: "Aarav Sharma", fname: "Rajesh Sharma", rollno: "14091021", dob: "2004-05-14", address: "42 MG Road, Pune", phone: "9876543210", email: "aarav.sharma@avtech.edu", class_x: "92.4", class_xii: "89.8", aadhar: "452189741201", course: "B.Tech", branch: "Computer Science" },
-        { name: "Priya Patel", fname: "Suresh Patel", rollno: "14091022", dob: "2004-11-02", address: "18 Satellite Rd, Ahmedabad", phone: "9823456710", email: "priya.patel@avtech.edu", class_x: "94.0", class_xii: "91.2", aadhar: "562189741202", course: "B.Tech", branch: "Electronics" },
-        { name: "Rohan Verma", fname: "Anil Verma", rollno: "14091023", dob: "2005-02-21", address: "7 Civil Lines, Jaipur", phone: "9712345608", email: "rohan.verma@avtech.edu", class_x: "86.5", class_xii: "84.0", aadhar: "672189741203", course: "BCA", branch: "Data Science" },
-        { name: "Ananya Iyer", fname: "Karthik Iyer", rollno: "14091024", dob: "2003-08-09", address: "29 Adyar, Chennai", phone: "9845012345", email: "ananya.iyer@avtech.edu", class_x: "95.2", class_xii: "93.6", aadhar: "782189741204", course: "MBA", branch: "Finance" },
-        { name: "Kabir Singh", fname: "Harpreet Singh", rollno: "14091025", dob: "2004-01-17", address: "105 Model Town, Ludhiana", phone: "9811223344", email: "kabir.singh@avtech.edu", class_x: "88.0", class_xii: "85.5", aadhar: "892189741205", course: "BBA", branch: "Marketing" }
+        { name: "Aarav Sharma", fname: "Rajesh Sharma", rollno: "14091021", dob: "2004-05-14", address: "42 MG Road, Pune", phone: "9876543210", email: "aarav.sharma@jisuniversity.ac.in", class_x: "92.4", class_xii: "89.8", aadhar: "452189741201", course: "B.Tech", branch: "Computer Science" },
+        { name: "Priya Patel", fname: "Suresh Patel", rollno: "14091022", dob: "2004-11-02", address: "18 Satellite Rd, Ahmedabad", phone: "9823456710", email: "priya.patel@jisuniversity.ac.in", class_x: "94.0", class_xii: "91.2", aadhar: "562189741202", course: "B.Tech", branch: "Electronics" },
+        { name: "Rohan Verma", fname: "Anil Verma", rollno: "14091023", dob: "2005-02-21", address: "7 Civil Lines, Jaipur", phone: "9712345608", email: "rohan.verma@jisuniversity.ac.in", class_x: "86.5", class_xii: "84.0", aadhar: "672189741203", course: "BCA", branch: "Data Science" },
+        { name: "Ananya Iyer", fname: "Karthik Iyer", rollno: "14091024", dob: "2003-08-09", address: "29 Adyar, Chennai", phone: "9845012345", email: "ananya.iyer@jisuniversity.ac.in", class_x: "95.2", class_xii: "93.6", aadhar: "782189741204", course: "MBA", branch: "Finance" },
+        { name: "Kabir Singh", fname: "Harpreet Singh", rollno: "14091025", dob: "2004-01-17", address: "105 Model Town, Ludhiana", phone: "9811223344", email: "kabir.singh@jisuniversity.ac.in", class_x: "88.0", class_xii: "85.5", aadhar: "892189741205", course: "BBA", branch: "Marketing" }
       ],
       teachers: [
-        { name: "Dr. Meera Nair", fname: "Gopal Nair", empId: "1012041", dob: "1982-03-12", address: "14 Indiranagar, Bengaluru", phone: "9880011223", email: "meera.nair@avtech.edu", class_x: "94.5", class_xii: "93.0", aadhar: "234156789001", education: "M.Tech", department: "Computer Science" },
-        { name: "Prof. Vikram Rao", fname: "Narayan Rao", empId: "1012042", dob: "1979-09-27", address: "8 Banjara Hills, Hyderabad", phone: "9700112233", email: "vikram.rao@avtech.edu", class_x: "90.0", class_xii: "88.5", aadhar: "234156789002", education: "Ph.D", department: "Electronics" },
-        { name: "Prof. Sneha Kulkarni", fname: "Mahesh Kulkarni", empId: "1012043", dob: "1985-07-05", address: "55 Kothrud, Pune", phone: "9822334455", email: "sneha.k@avtech.edu", class_x: "91.8", class_xii: "90.4", aadhar: "234156789003", education: "MBA", department: "Finance" },
-        { name: "Prof. Arjun Mehta", fname: "Deepak Mehta", empId: "1012044", dob: "1980-12-19", address: "22 Navrangpura, Ahmedabad", phone: "9898776655", email: "arjun.mehta@avtech.edu", class_x: "89.2", class_xii: "87.9", aadhar: "234156789004", education: "M.Tech", department: "Mechanical" }
+        { name: "Dr. Meera Nair", fname: "Gopal Nair", empId: "1012041", dob: "1982-03-12", address: "14 Indiranagar, Bengaluru", phone: "9880011223", email: "meera.nair@jisuniversity.ac.in", class_x: "94.5", class_xii: "93.0", aadhar: "234156789001", education: "M.Tech", department: "Computer Science" },
+        { name: "Prof. Vikram Rao", fname: "Narayan Rao", empId: "1012042", dob: "1979-09-27", address: "8 Banjara Hills, Hyderabad", phone: "9700112233", email: "vikram.rao@jisuniversity.ac.in", class_x: "90.0", class_xii: "88.5", aadhar: "234156789002", education: "Ph.D", department: "Electronics" },
+        { name: "Prof. Sneha Kulkarni", fname: "Mahesh Kulkarni", empId: "1012043", dob: "1985-07-05", address: "55 Kothrud, Pune", phone: "9822334455", email: "sneha.k@jisuniversity.ac.in", class_x: "91.8", class_xii: "90.4", aadhar: "234156789003", education: "MBA", department: "Finance" },
+        { name: "Prof. Arjun Mehta", fname: "Deepak Mehta", empId: "1012044", dob: "1980-12-19", address: "22 Navrangpura, Ahmedabad", phone: "9898776655", email: "arjun.mehta@jisuniversity.ac.in", class_x: "89.2", class_xii: "87.9", aadhar: "234156789004", education: "M.Tech", department: "Mechanical" }
       ],
       marks: [
         { rollno: "14091021", semester: "1st Semester", subjects: ["Data Structures", "Discrete Maths", "Digital Logic", "Java Programming", "Operating Systems"], scores: [88, 82, 79, 91, 85] },

@@ -162,18 +162,18 @@ INSERT IGNORE INTO fee (course, semester1, semester2, semester3, semester4, seme
 
 -- Seed Sample Students
 INSERT IGNORE INTO student VALUES
-('Aarav Sharma', 'Rajesh Sharma', '14091021', '14 May 2004', '42 MG Road, Pune', '9876543210', 'aarav.sharma@avtech.edu', '92.4', '89.8', '452189741201', 'B.Tech', 'Computer Science'),
-('Priya Patel', 'Suresh Patel', '14091022', '02 Nov 2004', '18 Satellite Rd, Ahmedabad', '9823456710', 'priya.patel@avtech.edu', '94.0', '91.2', '562189741202', 'B.Tech', 'Electronics'),
-('Rohan Verma', 'Anil Verma', '14091023', '21 Feb 2005', '7 Civil Lines, Jaipur', '9712345608', 'rohan.verma@avtech.edu', '86.5', '84.0', '672189741203', 'BCA', 'Data Science'),
-('Ananya Iyer', 'Karthik Iyer', '14091024', '09 Aug 2003', '29 Adyar, Chennai', '9845012345', 'ananya.iyer@avtech.edu', '95.2', '93.6', '782189741204', 'MBA', 'Finance'),
-('Kabir Singh', 'Harpreet Singh', '14091025', '17 Jan 2004', '105 Model Town, Ludhiana', '9811223344', 'kabir.singh@avtech.edu', '88.0', '85.5', '892189741205', 'BBA', 'Marketing');
+('Aarav Sharma', 'Rajesh Sharma', '14091021', '14 May 2004', '42 MG Road, Pune', '9876543210', 'aarav.sharma@jisuniversity.ac.in', '92.4', '89.8', '452189741201', 'B.Tech', 'Computer Science'),
+('Priya Patel', 'Suresh Patel', '14091022', '02 Nov 2004', '18 Satellite Rd, Ahmedabad', '9823456710', 'priya.patel@jisuniversity.ac.in', '94.0', '91.2', '562189741202', 'B.Tech', 'Electronics'),
+('Rohan Verma', 'Anil Verma', '14091023', '21 Feb 2005', '7 Civil Lines, Jaipur', '9712345608', 'rohan.verma@jisuniversity.ac.in', '86.5', '84.0', '672189741203', 'BCA', 'Data Science'),
+('Ananya Iyer', 'Karthik Iyer', '14091024', '09 Aug 2003', '29 Adyar, Chennai', '9845012345', 'ananya.iyer@jisuniversity.ac.in', '95.2', '93.6', '782189741204', 'MBA', 'Finance'),
+('Kabir Singh', 'Harpreet Singh', '14091025', '17 Jan 2004', '105 Model Town, Ludhiana', '9811223344', 'kabir.singh@jisuniversity.ac.in', '88.0', '85.5', '892189741205', 'BBA', 'Marketing');
 
 -- Seed Sample Faculty
 INSERT IGNORE INTO teacher VALUES
-('Dr. Meera Nair', 'Gopal Nair', '1012041', '12 Mar 1982', '14 Indiranagar, Bengaluru', '9880011223', 'meera.nair@avtech.edu', '94.5', '93.0', '234156789001', 'M.Tech', 'Computer Science'),
-('Prof. Vikram Rao', 'Narayan Rao', '1012042', '27 Sep 1979', '8 Banjara Hills, Hyderabad', '9700112233', 'vikram.rao@avtech.edu', '90.0', '88.5', '234156789002', 'Ph.D', 'Electronics'),
-('Prof. Sneha Kulkarni', 'Mahesh Kulkarni', '1012043', '05 Jul 1985', '55 Kothrud, Pune', '9822334455', 'sneha.k@avtech.edu', '91.8', '90.4', '234156789003', 'MBA', 'Finance'),
-('Prof. Arjun Mehta', 'Deepak Mehta', '1012044', '19 Dec 1980', '22 Navrangpura, Ahmedabad', '9898776655', 'arjun.mehta@avtech.edu', '89.2', '87.9', '234156789004', 'M.Tech', 'Mechanical');
+('Dr. Meera Nair', 'Gopal Nair', '1012041', '12 Mar 1982', '14 Indiranagar, Bengaluru', '9880011223', 'meera.nair@jisuniversity.ac.in', '94.5', '93.0', '234156789001', 'M.Tech', 'Computer Science'),
+('Prof. Vikram Rao', 'Narayan Rao', '1012042', '27 Sep 1979', '8 Banjara Hills, Hyderabad', '9700112233', 'vikram.rao@jisuniversity.ac.in', '90.0', '88.5', '234156789002', 'Ph.D', 'Electronics'),
+('Prof. Sneha Kulkarni', 'Mahesh Kulkarni', '1012043', '05 Jul 1985', '55 Kothrud, Pune', '9822334455', 'sneha.k@jisuniversity.ac.in', '91.8', '90.4', '234156789003', 'MBA', 'Finance'),
+('Prof. Arjun Mehta', 'Deepak Mehta', '1012044', '19 Dec 1980', '22 Navrangpura, Ahmedabad', '9898776655', 'arjun.mehta@jisuniversity.ac.in', '89.2', '87.9', '234156789004', 'M.Tech', 'Mechanical');
 
 -- Seed Sample Subjects & Marks
 INSERT IGNORE INTO subject VALUES

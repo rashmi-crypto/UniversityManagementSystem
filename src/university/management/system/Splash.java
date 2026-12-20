@@ -15,14 +15,14 @@ public class Splash extends JFrame {
         content.setBorder(BorderFactory.createLineBorder(UiTheme.PRIMARY, 2));
 
         ImageIcon icon = UiTheme.loadIcon("icon/first.png", 900, 520);
-        JLabel img = icon != null ? new JLabel(icon) : new JLabel("A.V Technical University", SwingConstants.CENTER);
+        JLabel img = icon != null ? new JLabel(icon) : new JLabel("JIS University", SwingConstants.CENTER);
         content.add(img, BorderLayout.CENTER);
 
         JPanel footer = new JPanel(new BorderLayout(10, 6));
         footer.setBackground(UiTheme.PRIMARY);
         footer.setBorder(BorderFactory.createEmptyBorder(10, 18, 12, 18));
 
-        JLabel title = new JLabel("A.V Technical University — Management System");
+        JLabel title = new JLabel("JIS University — Management System");
         title.setFont(new Font("Segoe UI", Font.BOLD, 16));
         title.setForeground(Color.WHITE);
 

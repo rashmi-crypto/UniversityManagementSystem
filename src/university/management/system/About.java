@@ -22,7 +22,7 @@ public class About extends JFrame {
         info.setLayout(new BoxLayout(info, BoxLayout.Y_AXIS));
         info.setOpaque(false);
 
-        JLabel univ = new JLabel("<html><b>A.V Technical University</b></html>");
+        JLabel univ = new JLabel("<html><b>JIS University</b></html>");
         univ.setFont(new Font("Segoe UI", Font.BOLD, 22));
         univ.setForeground(UiTheme.PRIMARY);
         univ.setAlignmentX(Component.LEFT_ALIGNMENT);

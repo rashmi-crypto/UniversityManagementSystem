@@ -1,4 +1,4 @@
-/* A.V Technical University — Complete Web Application */
+/* JIS University — Complete Web Application */
 (function () {
   const S = window.UMSStore;
   const UI = window.UMSUI;
@@ -161,9 +161,9 @@
       <div class="dash-grid">
         <div class="card">
           <div class="campus-hero">
-            <img src="assets/campus.jpg" alt="A.V Technical University Campus" />
+            <img src="assets/campus.jpg" alt="JIS University Campus" />
             <div class="campus-hero-overlay">
-              <h2>A.V Technical University Portal</h2>
+              <h2>JIS University Portal</h2>
               <p>Streamlined campus operations for admissions, attendance, leave approvals, exams, and fee receipts.</p>
               <div>
                 <button class="btn btn-primary btn-sm" id="hero-students">Manage Students</button>
@@ -1003,7 +1003,7 @@
           <div class="doc-header">
             <img src="assets/logo.png" alt="Logo" />
             <div>
-              <h3>A.V Technical University</h3>
+              <h3>JIS University</h3>
               <p>Official Statement of Marks — Examination ${new Date().getFullYear()}</p>
             </div>
           </div>
@@ -1253,7 +1253,7 @@
           <div class="doc-header">
             <img src="assets/logo.png" alt="Logo" />
             <div>
-              <h3>A.V Technical University</h3>
+              <h3>JIS University</h3>
               <p>Official Tuition Fee Payment Receipt</p>
             </div>
           </div>
@@ -1284,7 +1284,7 @@
     viewContainer.innerHTML = `
       <div class="card" style="margin-bottom:18px;"><div class="card-body about-grid">
         <div>
-          <h2 style="margin:0 0 8px;color:var(--primary);">A.V Technical University Management System</h2>
+          <h2 style="margin:0 0 8px;color:var(--primary);">JIS University Management System</h2>
           <p style="color:var(--muted);margin:0 0 12px;">Full-featured web portal deployed on Vercel, matching every module of the Java Swing desktop application.</p>
           <ul style="margin:0;padding-left:18px;color:var(--text);line-height:1.8;">
             <li><strong>Persistence:</strong> Saved automatically in your browser (<code>localStorage</code>) — changes stay across refreshes.</li>
@@ -1313,7 +1313,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `avtech-ums-backup-${S.todayFormatted()}.json`;
+      a.download = `jis-ums-backup-${S.todayFormatted()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       toast("Backup downloaded.");

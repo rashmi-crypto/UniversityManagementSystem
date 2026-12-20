@@ -1,4 +1,4 @@
-# University Management System (A.V Technical University)
+# University Management System (JIS University)
 
 A complete, runnable Java Swing desktop application for managing students, faculty, courses, attendance, leave requests, examination marks/results, and fee collection.
 

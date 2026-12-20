@@ -54,7 +54,7 @@ public class Login extends JFrame implements ActionListener {
         title.setBounds(24, 16, 260, 30);
         card.add(title);
 
-        JLabel subtitle = new JLabel("Sign in to A.V Technical University Portal");
+        JLabel subtitle = new JLabel("Sign in to JIS University Portal");
         subtitle.setFont(UiTheme.FONT_SMALL);
         subtitle.setForeground(UiTheme.TEXT_MUTED);
         subtitle.setBounds(24, 46, 300, 18);

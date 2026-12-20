@@ -31,7 +31,7 @@ public class Marks extends JFrame {
         setLayout(new BorderLayout());
 
         String session = "Result of Examination " + Year.now().getValue();
-        add(UiTheme.createHeaderPanel("A.V Technical University", session), BorderLayout.NORTH);
+        add(UiTheme.createHeaderPanel("JIS University", session), BorderLayout.NORTH);
 
         JPanel body = new JPanel(new BorderLayout(0, 14));
         body.setBackground(Color.WHITE);

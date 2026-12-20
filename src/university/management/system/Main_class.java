@@ -30,7 +30,7 @@ public class main_class extends JFrame implements ActionListener {
     public main_class(String username) {
         this.currentUser = username == null || username.isEmpty() ? "admin" : username;
 
-        setTitle("A.V Technical University — Management Dashboard");
+        setTitle("JIS University — Management Dashboard");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(1080, 680));
         setSize(1280, 760);
@@ -48,7 +48,7 @@ public class main_class extends JFrame implements ActionListener {
 
         JPanel titleBox = new JPanel(new GridLayout(2, 1, 0, 2));
         titleBox.setOpaque(false);
-        JLabel title = new JLabel("A.V Technical University");
+        JLabel title = new JLabel("JIS University");
         title.setFont(new Font("Segoe UI", Font.BOLD, 24));
         title.setForeground(Color.WHITE);
         JLabel sub = new JLabel("Signed in as " + currentUser + "  |  " + (repo.isMySqlMode() ? "MySQL Mode" : "Local Storage Mode"));
@@ -106,7 +106,7 @@ public class main_class extends JFrame implements ActionListener {
             img.setHorizontalAlignment(SwingConstants.CENTER);
             bannerCard.add(img, BorderLayout.CENTER);
         } else {
-            JLabel fallback = new JLabel("Welcome to A.V Technical University", SwingConstants.CENTER);
+            JLabel fallback = new JLabel("Welcome to JIS University", SwingConstants.CENTER);
             fallback.setFont(UiTheme.FONT_TITLE);
             bannerCard.add(fallback, BorderLayout.CENTER);
         }
