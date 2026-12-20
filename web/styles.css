@@ -558,13 +558,9 @@ tbody tr:hover { background: #f8fafc; }
 .toast.error { border-left-color: var(--danger); }
 .toast.warning { border-left-color: var(--warning); }
 
-/* ===== ABOUT ===== */
-.about-grid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 24px; align-items: center; }
-.about-grid img { max-width: 100%; border-radius: 10px; }
-
 /* ===== RESPONSIVE ===== */
 @media (max-width: 960px) {
-  .dash-grid, .dash-grid-equal, .split-card, .about-grid, .login-card { grid-template-columns: 1fr; }
+  .dash-grid, .dash-grid-equal, .split-card, .login-card { grid-template-columns: 1fr; }
   .login-visual-side { display: none; }
 }
 @media (max-width: 780px) {

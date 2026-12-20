@@ -1282,7 +1282,7 @@
   // ==================== 9. ABOUT & BACKUP ====================
   function renderAbout() {
     viewContainer.innerHTML = `
-      <div class="card" style="margin-bottom:18px;"><div class="card-body about-grid">
+      <div class="card" style="margin-bottom:18px;"><div class="card-body">
         <div>
           <h2 style="margin:0 0 8px;color:var(--primary);">JIS University Management System</h2>
           <p style="color:var(--muted);margin:0 0 12px;">Full-featured web portal deployed on Vercel, matching every module of the Java Swing desktop application.</p>
@@ -1293,7 +1293,6 @@
             <li><strong>Original Project:</strong> Techcoder A.V (<code>techcoderav@gmail.com</code>)</li>
           </ul>
         </div>
-        <div style="text-align:center;"><img src="assets/about.png" alt="About" /></div>
       </div></div>
 
       <div class="card"><div class="card-header"><h3>Data Management</h3></div>
