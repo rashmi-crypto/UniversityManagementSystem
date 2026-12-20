@@ -82,16 +82,3 @@ web/           Standalone web portal (HTML/CSS/JS) ready for Vercel deployment
 build.ps1      Build & optional run script
 run.bat        One-click launcher for Windows
 ```
-
-## Web Portal (Vercel Deployment)
-
-A runnable browser-based portal mirroring all modules lives in [`web/`](web/) (persists data via `localStorage` with JSON backup/restore and CSV export — no server required):
-
-```powershell
-cd web
-npx vercel --prod
-```
-
-When deploying from GitHub or the Vercel Dashboard, set the **Root Directory** to `web`. Default demo logins are `admin` / `admin` and `staff` / `staff123`.
-
-> **Note for DBMS demos:** Vercel hosts the static web portal (`web/`). To demonstrate SQL queries/relational storage alongside it, import [`database/universitymanagement.sql`](database/universitymanagement.sql) into MySQL 8+ and switch `db.mode=mysql` in [`config/db.properties`](config/db.properties) for the Java Swing desktop app (or connect a cloud database API such as Postgres/Supabase via Vercel serverless functions).
