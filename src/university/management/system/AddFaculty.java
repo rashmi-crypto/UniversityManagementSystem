@@ -1,198 +1,172 @@
-
 package university.management.system;
 
-
-
-import com.toedter.calendar.JDateChooser;
+import university.management.system.db.AcademicUtils;
+import university.management.system.db.UniversityRepository;
+import university.management.system.ui.DatePicker;
+import university.management.system.ui.UiTheme;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.Random;
+import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
-public class AddFaculty extends JFrame implements ActionListener {
+public class AddFaculty extends JFrame {
+    private final UniversityRepository repo = UniversityRepository.getInstance();
+    private final Runnable onSaved;
 
-    JTextField textName,textfather,textAddress,textPhone,textemail,textM10,textM12,textAadhar;
-    JLabel empText;
-    JDateChooser cdob;
-    JComboBox courseBox, departmentBox;
-    JButton submit, cancel;
+    private final JTextField textName = UiTheme.textField();
+    private final JTextField textFather = UiTheme.textField();
+    private final JLabel lblEmpId = new JLabel();
+    private final DatePicker dobPicker = new DatePicker(LocalDate.of(1988, 1, 1));
+    private final JTextField textAddress = UiTheme.textField();
+    private final JTextField textPhone = UiTheme.textField();
+    private final JTextField textEmail = UiTheme.textField();
+    private final JTextField textM10 = UiTheme.textField();
+    private final JTextField textM12 = UiTheme.textField();
+    private final JTextField textAadhar = UiTheme.textField();
+    private final JComboBox<String> educationBox;
+    private final JComboBox<String> departmentBox;
 
-    Random ran = new Random();
-    long f4 = Math.abs((ran.nextLong() % 9000L) + 1000L);
-    AddFaculty(){
+    public AddFaculty() {
+        this(null);
+    }
 
-       getContentPane().setBackground(new Color(166,164,252));
+    public AddFaculty(Runnable onSaved) {
+        this.onSaved = onSaved;
+        UiTheme.setupDialogFrame(this, "New Faculty Registration", 820, 620);
+        setLayout(new BorderLayout());
 
-        JLabel heading = new JLabel("New Teacher Details");
-        heading.setBounds(310,30,500,50);
-        heading.setFont(new Font("serif",Font.BOLD,30));
-        add(heading);
+        add(UiTheme.createHeaderPanel("New Faculty Details", "Add a new faculty member to the university directory"), BorderLayout.NORTH);
 
-        JLabel name = new JLabel("Name");
-        name.setBounds(50,150,100,30);
-        name.setFont(new Font("serif",Font.BOLD,20));
-        add(name);
+        JPanel card = new JPanel(new GridBagLayout());
+        card.setBackground(Color.WHITE);
+        card.setBorder(new EmptyBorder(24, 32, 24, 32));
 
-        textName = new JTextField();
-        textName.setBounds(200,150,150,30);
-        add(textName);
+        String generatedId = repo.generateUniqueEmpId();
+        lblEmpId.setText(generatedId);
+        lblEmpId.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        lblEmpId.setForeground(UiTheme.PRIMARY);
 
-        JLabel fname = new JLabel("Father Name");
-        fname.setBounds(400,150,200,30);
-        fname.setFont(new Font("serif",Font.BOLD,20));
-        add(fname);
+        String[] quals = {"Ph.D", "M.Tech", "M.Sc", "MBA", "MCA", "M.Com", "MA", "B.Tech", "BBA", "BCA", "BSc", "BA"};
+        educationBox = new JComboBox<>(quals);
+        educationBox.setBackground(Color.WHITE);
 
-        textfather = new JTextField();
-        textfather.setBounds(600,150,150,30);
-        add(textfather);
-
-        JLabel empID = new JLabel("Employee ID");
-        empID.setBounds(50,200,200,30);
-        empID.setFont(new Font("serif",Font.BOLD,20));
-        add(empID);
-
-        empText = new JLabel("1409"+f4);
-        empText.setBounds(200,200,150,30);
-        empText.setFont(new Font("serif",Font.BOLD,20));
-        add(empText);
-
-        JLabel dob = new JLabel("Date of Birth");
-        dob.setBounds(400,200,200,30);
-        dob.setFont(new Font("serif",Font.BOLD,20));
-        add(dob);
-
-        cdob = new JDateChooser();
-        cdob.setBounds(600,200,150,30);
-        add(cdob);
-
-        JLabel address = new JLabel("Address");
-        address.setBounds(50,250,200,30);
-        address.setFont(new Font("serif",Font.BOLD,20));
-        add(address);
-
-        textAddress = new JTextField();
-        textAddress.setBounds(200,250,150,30);
-        add(textAddress);
-
-        JLabel phone = new JLabel("Phone");
-        phone.setBounds(400,250,200,30);
-        phone.setFont(new Font("serif",Font.BOLD,20));
-        add(phone);
-
-        textPhone = new JTextField();
-        textPhone.setBounds(600,250,150,30);
-        add(textPhone);
-
-        JLabel email = new JLabel("Email");
-        email.setBounds(50,300,200,30);
-        email.setFont(new Font("serif",Font.BOLD,20));
-        add(email);
-
-        textemail = new JTextField();
-        textemail.setBounds(200,300,150,30);
-        add(textemail);
-
-        JLabel M10 = new JLabel("Class X (%)");
-        M10.setBounds(400,300,200,30);
-        M10.setFont(new Font("serif",Font.BOLD,20));
-        add(M10);
-
-        textM10 = new JTextField();
-        textM10.setBounds(600,300,150,30);
-        add(textM10);
-
-        JLabel M12 = new JLabel("Class XII (%)");
-        M12.setBounds(50,350,200,30);
-        M12.setFont(new Font("serif",Font.BOLD,20));
-        add(M12);
-
-        textM12 = new JTextField();
-        textM12.setBounds(200,350,150,30);
-        add(textM12);
-
-        JLabel AadharNo = new JLabel("Aadhar Number");
-        AadharNo.setBounds(400,350,200,30);
-        AadharNo.setFont(new Font("serif",Font.BOLD,20));
-        add(AadharNo);
-
-        textAadhar = new JTextField();
-        textAadhar.setBounds(600,350,150,30);
-        add(textAadhar);
-
-        JLabel Qualification = new JLabel("Qualification");
-        Qualification.setBounds(50,400,200,30);
-        Qualification.setFont(new Font("serif",Font.BOLD,20));
-        add(Qualification);
-
-        String course[] = {"B.Tech","BBA","BCA","BSC","MSC","MBA","MCA","MCom","MA","BA"};
-        courseBox = new JComboBox(course);
-        courseBox.setBounds(200,400,150,30);
-        courseBox.setBackground(Color.WHITE);
-        add(courseBox);
-
-        JLabel Department = new JLabel("Department");
-        Department.setBounds(400,400,200,30);
-        Department.setFont(new Font("serif",Font.BOLD,20));
-        add(Department);
-
-        String department[] = {"Computer Science","Electronics","Mechanical","Civil","IT"};
-        departmentBox = new JComboBox(department);
-        departmentBox.setBounds(600,400,150,30);
+        List<String> depts = repo.getAllDistinctBranches();
+        departmentBox = new JComboBox<>(depts.toArray(new String[0]));
         departmentBox.setBackground(Color.WHITE);
-        add(departmentBox);
 
-        submit = new JButton("Submit");
-        submit.setBounds(250,550,120,30);
-        submit.setBackground(Color.black);
-        submit.setForeground(Color.white);
-        submit.addActionListener(this);
-        add(submit);
+        GridBagConstraints g = new GridBagConstraints();
+        g.insets = new Insets(8, 10, 8, 10);
+        g.fill = GridBagConstraints.HORIZONTAL;
+        g.anchor = GridBagConstraints.WEST;
 
-        cancel = new JButton("Cancel");
-        cancel.setBounds(450,550,120,30);
-        cancel.setBackground(Color.black);
-        cancel.setForeground(Color.white);
-        cancel.addActionListener(this);
-        add(cancel);
+        addPair(card, g, 0, "Full Name *", textName, "Father's Name *", textFather);
+        addPair(card, g, 1, "Employee ID (Auto)", lblEmpId, "Date of Birth *", dobPicker);
+        addPair(card, g, 2, "Address *", textAddress, "Phone (10-12 digits) *", textPhone);
+        addPair(card, g, 3, "Email Address *", textEmail, "Class X (%) *", textM10);
+        addPair(card, g, 4, "Class XII (%) *", textM12, "Aadhar Number (12 digits) *", textAadhar);
+        addPair(card, g, 5, "Qualification *", educationBox, "Department *", departmentBox);
 
-        setSize(900,700);
-        setLocation(350,50);
-        setLayout(null);
+        JScrollPane scroll = new JScrollPane(card);
+        scroll.setBorder(null);
+        add(scroll, BorderLayout.CENTER);
+
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 12));
+        footer.setBackground(UiTheme.BG_LIGHT);
+        footer.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UiTheme.BORDER));
+
+        JButton submitBtn = UiTheme.primaryButton("Save Faculty");
+        JButton cancelBtn = UiTheme.neutralButton("Cancel");
+        submitBtn.addActionListener(e -> save());
+        cancelBtn.addActionListener(e -> dispose());
+
+        footer.add(cancelBtn);
+        footer.add(submitBtn);
+        add(footer, BorderLayout.SOUTH);
+
+        getRootPane().setDefaultButton(submitBtn);
         setVisible(true);
     }
 
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == submit){
-            String name = textName.getText();
-            String fname = textfather.getText();
-            String empid = empText.getText();
-            String dob = ((JTextField) cdob.getDateEditor().getUiComponent()).getText();
-            String address = textAddress.getText();
-            String phone = textPhone.getText();
-            String email = textemail.getText();
-            String x = textM10.getText();
-            String xii = textM12.getText();
-            String aadhar = textAadhar.getText();
-            String course = (String) courseBox.getSelectedItem();
-            String department = (String) departmentBox.getSelectedItem();
-            try{
-                String q = "insert into teacher values('"+name+"', '"+fname+"','"+empid+"','"+dob+"','"+address+"','"+phone+"','"+email+"','"+x+"','"+xii+"','"+aadhar+"','"+course+"','"+department+"')";
-                Conn c =new Conn();
-                c.statement.executeUpdate(q);
-                JOptionPane.showMessageDialog(null,"Details Inserted");
-                setVisible(false);
-            }catch (Exception E){
-                E.printStackTrace();
+    private void addPair(JPanel panel, GridBagConstraints g, int row,
+                         String l1, JComponent c1, String l2, JComponent c2) {
+        g.gridy = row;
+        g.gridx = 0; g.weightx = 0.0;
+        panel.add(UiTheme.formLabel(l1), g);
+        g.gridx = 1; g.weightx = 0.5;
+        panel.add(c1, g);
+        g.gridx = 2; g.weightx = 0.0;
+        panel.add(UiTheme.formLabel(l2), g);
+        g.gridx = 3; g.weightx = 0.5;
+        panel.add(c2, g);
+    }
+
+    private void save() {
+        String name = textName.getText().trim();
+        String fname = textFather.getText().trim();
+        String empId = lblEmpId.getText().trim();
+        String dob = dobPicker.getText();
+        String address = textAddress.getText().trim();
+        String phone = textPhone.getText().trim();
+        String email = textEmail.getText().trim();
+        String m10 = textM10.getText().trim();
+        String m12 = textM12.getText().trim();
+        String aadhar = textAadhar.getText().trim();
+        String education = (String) educationBox.getSelectedItem();
+        String department = (String) departmentBox.getSelectedItem();
+
+        if (name.isEmpty() || fname.isEmpty() || dob.isEmpty() || address.isEmpty()) {
+            UiTheme.showWarning(this, "Please fill all required fields (Name, Father's Name, DOB, Address).");
+            return;
+        }
+        if (!AcademicUtils.isValidPhone(phone)) {
+            UiTheme.showWarning(this, "Please enter a valid 10–12 digit phone number.");
+            return;
+        }
+        if (!AcademicUtils.isValidEmail(email)) {
+            UiTheme.showWarning(this, "Please enter a valid email address.");
+            return;
+        }
+        if (!AcademicUtils.isValidPercentage(m10) || !AcademicUtils.isValidPercentage(m12)) {
+            UiTheme.showWarning(this, "Class X and Class XII percentages must be numbers between 0 and 100.");
+            return;
+        }
+        if (!AcademicUtils.isValidAadhar(aadhar)) {
+            UiTheme.showWarning(this, "Aadhar number must be exactly 12 digits.");
+            return;
+        }
+
+        Map<String, String> teacher = new LinkedHashMap<>();
+        teacher.put("name", name);
+        teacher.put("fname", fname);
+        teacher.put("empId", empId);
+        teacher.put("dob", dob);
+        teacher.put("address", address);
+        teacher.put("phone", phone);
+        teacher.put("email", email);
+        teacher.put("class_x", m10);
+        teacher.put("class_xii", m12);
+        teacher.put("aadhar", aadhar);
+        teacher.put("education", education == null ? "" : education);
+        teacher.put("department", department == null ? "" : department);
+
+        try {
+            repo.addTeacher(teacher);
+            UiTheme.showInfo(this, "Faculty member registered successfully!\nEmployee ID: " + empId);
+            if (onSaved != null) {
+                onSaved.run();
             }
-        }else {
-            setVisible(false);
+            dispose();
+        } catch (Exception ex) {
+            UiTheme.showError(this, "Failed to save faculty: " + ex.getMessage());
         }
     }
 
     public static void main(String[] args) {
-        new AddFaculty();
+        UiTheme.applySystemLookAndFeel();
+        SwingUtilities.invokeLater(AddFaculty::new);
     }
 }

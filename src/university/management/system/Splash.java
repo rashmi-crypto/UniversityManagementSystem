@@ -1,46 +1,63 @@
 package university.management.system;
+
+import university.management.system.ui.UiTheme;
+
 import javax.swing.*;
 import java.awt.*;
 
-public class Splash extends JFrame implements Runnable {
-    Thread t;
-    Splash(){
+public class Splash extends JFrame {
+    public Splash() {
+        setTitle("University Management System");
+        setUndecorated(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icon/first.png"));
-        Image i2 = i1.getImage().getScaledInstance(1000,700,Image.SCALE_DEFAULT);
-        ImageIcon i3 = new ImageIcon(i2);
-        JLabel img = new JLabel(i3);
-        add(img);
+        JPanel content = new JPanel(new BorderLayout());
+        content.setBorder(BorderFactory.createLineBorder(UiTheme.PRIMARY, 2));
 
-        t = new Thread(this);
-        t.start();
+        ImageIcon icon = UiTheme.loadIcon("icon/first.png", 900, 520);
+        JLabel img = icon != null ? new JLabel(icon) : new JLabel("A.V Technical University", SwingConstants.CENTER);
+        content.add(img, BorderLayout.CENTER);
+
+        JPanel footer = new JPanel(new BorderLayout(10, 6));
+        footer.setBackground(UiTheme.PRIMARY);
+        footer.setBorder(BorderFactory.createEmptyBorder(10, 18, 12, 18));
+
+        JLabel title = new JLabel("A.V Technical University — Management System");
+        title.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        title.setForeground(Color.WHITE);
+
+        JProgressBar progress = new JProgressBar(0, 100);
+        progress.setStringPainted(false);
+        progress.setForeground(UiTheme.ACCENT);
+        progress.setBackground(new Color(59, 130, 246));
+        progress.setPreferredSize(new Dimension(220, 8));
+        progress.setBorderPainted(false);
+
+        footer.add(title, BorderLayout.WEST);
+        footer.add(progress, BorderLayout.EAST);
+        content.add(footer, BorderLayout.SOUTH);
+
+        setContentPane(content);
+        setSize(900, 570);
+        setLocationRelativeTo(null);
         setVisible(true);
 
-        int x =1;
-        for (int i =2; i<=600; i+=4, x+=1){
-            setLocation(600 - ((i + x)/2), 350 - (i/2));
-            setSize(i + 3 *x, i + x/2);
-
-            try{
-                Thread.sleep(10);
-            }catch (Exception e){
-                e.printStackTrace();
+        Timer timer = new Timer(18, null);
+        final int[] value = {0};
+        timer.addActionListener(e -> {
+            value[0] += 2;
+            progress.setValue(Math.min(100, value[0]));
+            if (value[0] >= 100) {
+                timer.stop();
+                dispose();
+                new Login();
             }
-
-        }
-
-    }
-    public void run(){
-        try{
-            Thread.sleep(7000);
-            setVisible(false);
-            new Login();
-        }catch (Exception e){
-            e.printStackTrace();
-        }
+        });
+        timer.start();
     }
 
     public static void main(String[] args) {
-        new Splash();
+        UiTheme.applySystemLookAndFeel();
+        SwingUtilities.invokeLater(Splash::new);
     }
 }
